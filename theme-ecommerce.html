@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+    body { font-family: 'Inter', system-ui, sans-serif; background: #f3f4f6; margin: 0; padding: 0; color: #1f2937; }
+    .theme-nav { background: #ffffff; padding: 20px 40px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+    .theme-logo { font-size: 22px; font-weight: 900; color: #4f46e5; letter-spacing: -1px; }
+    .theme-menu { display: flex; gap: 30px; font-weight: 500; font-size: 15px; color: #4b5563; }
+    .theme-hero { background: linear-gradient(180deg, #ffffff 0%, #eef2ff 100%); text-align: center; padding: 80px 20px; }
+    .theme-tag { background: #e0e7ff; color: #4f46e5; padding: 6px 16px; border-radius: 20px; font-size: 13px; font-weight: 700; display: inline-block; }
+    .theme-hero h1 { font-size: 46px; font-weight: 850; letter-spacing: -1.5px; margin: 20px 0; color: #111827; }
+    .theme-hero p { color: #6b7280; font-size: 18px; max-width: 600px; margin: 0 auto 30px; line-height: 1.6; }
+    .theme-btn { background: #4f46e5; color: #ffffff; padding: 14px 30px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 15px; box-shadow: 0 4px 14px rgba(79, 70, 229, 0.3); }
+    .product-section { max-width: 1100px; margin: 50px auto; padding: 0 20px; }
+    .product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+    .product-item { background: #ffffff; border-radius: 12px; border: 1px solid #e5e7eb; padding: 20px; position: relative; transition: 0.3s; }
+    .product-image-place { background: #f9fafb; height: 200px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 30px; }
+    .product-title { font-size: 18px; font-weight: 700; margin: 15px 0 5px; }
+    .product-price { color: #4f46e5; font-weight: 700; font-size: 16px; }
+    .product-item:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.05); }
+</style>
+</head>
+<body>
+    <nav class="theme-nav">
+        <div class="theme-logo">NEXUS.STORE</div>
+        <div class="theme-menu"><span>Shop</span><span>Categories</span><span>Deals</span><span>Support</span></div>
+    </nav>
+    <header class="theme-hero">
+        <span class="theme-tag">Next-Gen eCommerce Template</span>
+        <h1>Build Ultra-Fast Online Stores</h1>
+        <p>The premium WooCommerce solution meticulously optimized for high conversions, layout stability, and seamless core web vitals.</p>
+        <a href="#" class="theme-btn">Get Started Now</a>
+    </header>
+    <main class="product-section">
+        <div class="product-grid">
+            <div class="product-item">
+                <div class="product-image-place">👟</div>
+                <h3 class="product-title">Alpha Run Sneakers</h3>
+                <span class="product-price">$89.00</span>
+            </div>
+            <div class="product-item">
+                <div class="product-image-place">🎧</div>
+                <h3 class="product-title">SonicPro Wireless Headphones</h3>
+                <span class="product-price">$129.00</span>
+            </div>
+            <div class="product-item">
+                <div class="product-image-place">⌚</div>
+                <h3 class="product-title">Chronos Smartwatch V2</h3>
+                <span class="product-price">$199.00</span>
+            </div>
+        </div>
+    </main>
+</body>
+</html>
