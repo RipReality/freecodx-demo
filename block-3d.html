@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+    body { font-family: 'Segoe UI', system-ui, sans-serif; background: #0b0f19; margin: 0; padding: 40px 20px; display: flex; justify-content: center; align-items: center; min-height: 80vh; overflow-x: hidden; }
+    .neon-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 40px; width: 100%; max-width: 1050px; }
+    .neon-card-wrapper { position: relative; width: 100%; height: 380px; transform-style: preserve-3d; transition: transform 0.1s ease-out; cursor: pointer; }
+    .neon-card { position: absolute; width: 100%; height: 100%; border-radius: 20px; background: linear-gradient(135deg, rgba(17, 24, 39, 0.95), rgba(31, 41, 55, 0.95)); border: 1px solid rgba(255, 255, 255, 0.05); padding: 35px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; transform-style: preserve-3d; overflow: hidden; }
+    .neon-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(800px circle at var(--x, 0px) var(--y, 0px), rgba(255,255,255,0.06), transparent 40%); border-radius: 20px; }
+    .card-glow { position: absolute; width: 130px; height: 130px; background: var(--glow-color); filter: blur(60px); top: -20px; right: -20px; border-radius: 50%; opacity: 0.35; transition: opacity 0.3s, filter 0.3s; }
+    .card-icon { font-size: 45px; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08); width: 75px; height: 75px; border-radius: 16px; display: flex; align-items: center; justify-content: center; transform: translateZ(30px); transition: 0.3s; }
+    .card-title { font-size: 22px; font-weight: 800; color: #ffffff; margin: 20px 0 10px; transform: translateZ(25px); letter-spacing: -0.5px; }
+    .card-desc { color: #9ca3af; font-size: 14px; line-height: 1.6; margin: 0; transform: translateZ(20px); }
+    .card-btn { background: #ffffff; color: #0b0f19; padding: 12px 24px; border-radius: 10px; font-weight: 700; text-decoration: none; text-align: center; display: block; font-size: 14px; transform: translateZ(20px); transition: 0.3s; margin-top: auto; }
+    .neon-card-wrapper:hover .card-icon { transform: translateZ(50px) scale(1.05); box-shadow: 0 10px 25px rgba(0,0,0,0.3); }
+    .neon-card-wrapper:hover .card-btn { background: var(--glow-color); color: #ffffff; box-shadow: 0 0 15px var(--glow-color); }
+    .neon-card-wrapper:hover .card-glow { opacity: 0.7; filter: blur(45px); }
+</style>
+</head>
+<body>
+<div class="neon-grid">
+    <div class="neon-card-wrapper" style="--glow-color: #06b6d4;">
+        <div class="neon-card">
+            <div class="card-glow"></div>
+            <div class="card-icon" style="color: #06b6d4;">⚡</div>
+            <h3 class="card-title">Hyper Speed</h3>
+            <p class="card-desc">Engineered with ultra-clean markup ensuring zero layout shifts and maximum rendering benchmarks.</p>
+            <a href="#" class="card-btn">Explore Component</a>
+        </div>
+    </div>
+    <div class="neon-card-wrapper" style="--glow-color: #a855f7;">
+        <div class="neon-card">
+            <div class="card-glow"></div>
+            <div class="card-icon" style="color: #a855f7;">🔮</div>
+            <h3 class="card-title">3D Dynamics</h3>
+            <p class="card-desc">Advanced depth matrix following precise mouse interaction to elevate professional landing environments.</p>
+            <a href="#" class="card-btn">Explore Component</a>
+        </div>
+    </div>
+    <div class="neon-card-wrapper" style="--glow-color: #ec4899;">
+        <div class="neon-card">
+            <div class="card-glow"></div>
+            <div class="card-icon" style="color: #ec4899;">💎</div>
+            <h3 class="card-title">Glassmorphism</h3>
+            <p class="card-desc">Premium light refraction overlays designed to blend flawlessly into highly converted funnels.</p>
+            <a href="#" class="card-btn">Explore Component</a>
+        </div>
+    </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.7.2/vanilla-tilt.min.js"></script>
+<script>
+    VanillaTilt.init(document.querySelectorAll(".neon-card-wrapper"), { max: 12, speed: 500, glare: true, "max-glare": 0.25 });
+    document.querySelectorAll('.neon-card').forEach(card => {
+        card.onmousemove = function(e) {
+            let rect = e.target.getBoundingClientRect();
+            card.style.setProperty('--x', (e.clientX - rect.left) + 'px');
+            card.style.setProperty('--y', (e.clientY - rect.top) + 'px');
+        }
+    });
+</script>
+</body>
+</html>
